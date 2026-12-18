@@ -23,6 +23,7 @@ class SimulationFrame(BaseModel):
     telemetry: Telemetry
     description: Optional[str] = None
     image_path: Optional[str] = None
+    precomputed_perception: Optional["PerceptionResult"] = None
 
 
 class ScenarioMetadata(BaseModel):

@@ -37,6 +37,8 @@ GENERIC_VEHICLES = [
     (re.compile(r"\bcargo\s+van\b|\bvan\b", re.IGNORECASE), "van"),
     (re.compile(r"\bsedan\b", re.IGNORECASE), "sedan"),
     (re.compile(r"\bsuv\b", re.IGNORECASE), "suv"),
+    (re.compile(r"\bmotorcycle\b", re.IGNORECASE), "motorcycle"),
+    (re.compile(r"\bbus\b", re.IGNORECASE), "bus"),
     (re.compile(r"\bvehicle\b|\bcar\b", re.IGNORECASE), "car"),
     (re.compile(r"\bbicycle\b|\bbike\b", re.IGNORECASE), "bicycle"),
 ]
@@ -121,7 +123,6 @@ def fallback_perceive(frame: SimulationFrame) -> PerceptionResult:
                     )
                 )
                 matched_vehicle = True
-                break
 
     # 2. Detect people and activity
     if PERSON_PATTERN.search(desc):
@@ -193,10 +194,15 @@ def perceive_frame(
     Supports `raw_llm_fn` injection for deterministic unit testing of LLM JSON validation & retries.
     """
     zone = normalize_zone(frame.telemetry.zone)
+    if frame.precomputed_perception is not None and (
+        (frame.description or "").startswith("YOLOv8n") or llm_client is None or not llm_client.is_available
+    ):
+        return frame.precomputed_perception
+
     can_call_llm = raw_llm_fn is not None or (llm_client is not None and llm_client.is_available)
 
     if not can_call_llm:
-        return fallback_perceive(frame)
+        return frame.precomputed_perception or fallback_perceive(frame)
 
     base_prompt = (
         "Extract structured security observations from this drone frame.\n"

@@ -70,18 +70,23 @@ def sample_video_frames(
     max_frames: int = 30,
     fps_sample: float = 1.0,
     llm_describer=None,
+    use_yolo: bool = True,
 ) -> ScenarioFile:
     """Sample an uploaded video at ~1 fps using OpenCV and build SimulationFrame objects.
 
-    If `llm_describer` is provided, each sampled JPEG frame is described via Gemini Vision.
-    Otherwise a deterministic telemetry/frame placeholder description is produced.
+    Runs local YOLOv8n ONNX detection on each frame (drawing bounding boxes and extracting
+    structured objects/people). If `llm_describer` is provided and succeeds, enriches the
+    description with Gemini Vision; if Gemini is unavailable or returns 503, YOLO handles
+    detection completely offline.
     """
     import cv2
+    from .yolo_detector import YoloDetector
 
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         raise ValueError(f"Could not open video file: {video_path}")
 
+    yolo = YoloDetector() if use_yolo else None
     native_fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
     frame_interval = max(1, int(round(native_fps / max(0.2, fps_sample))))
 
@@ -94,6 +99,7 @@ def sample_video_frames(
 
     idx = 0
     saved_idx = 0
+    vision_active = llm_describer is not None
     try:
         while saved_idx < max_frames:
             ret, img = cap.read()
@@ -105,19 +111,31 @@ def sample_video_frames(
                 ts = (base_time + timedelta(seconds=saved_idx)).isoformat()
                 frame_id = f"{scenario_id}_f{saved_idx + 1:03d}"
 
-                ok, buf = cv2.imencode(".jpg", img)
-                img_path = frame_dir / f"{frame_id}.jpg"
+                yolo_perception = None
+                img_to_save = img
                 description = (
                     f"Aerial drone camera feed over {zone_meta['label']} at frame {saved_idx + 1}."
                 )
+
+                if yolo is not None and yolo.is_available:
+                    yolo_perception, yolo_desc, img_to_save = yolo.detect_frame(
+                        img, zone=zone_key, annotate=True
+                    )
+                    description = yolo_desc
+
+                ok, buf = cv2.imencode(".jpg", img_to_save)
+                img_path = frame_dir / f"{frame_id}.jpg"
                 if ok:
                     img_bytes = buf.tobytes()
                     img_path.write_bytes(img_bytes)
-                    if llm_describer is not None:
+                    if vision_active:
                         b64 = base64.b64encode(img_bytes).decode("ascii")
                         vision_desc = llm_describer(b64, zone_meta["label"], ts)
                         if vision_desc:
                             description = vision_desc
+                        else:
+                            # Circuit-break Gemini Vision for remaining frames if API returned 503/error
+                            vision_active = False
 
                 telemetry = Telemetry(
                     lat=round(zone_meta["lat"], 6),
@@ -134,6 +152,7 @@ def sample_video_frames(
                         telemetry=telemetry,
                         description=description,
                         image_path=f"/api/uploaded_frames/{scenario_id}/{frame_id}.jpg",
+                        precomputed_perception=yolo_perception,
                     )
                 )
                 saved_idx += 1
