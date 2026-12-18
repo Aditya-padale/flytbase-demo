@@ -35,7 +35,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
         if not list(scenarios_dir.glob("*.json")):
             build_default_scenarios(str(scenarios_dir))
         if seed_demo and index.get_latest_run() is None:
-            pipeline.process_scenario_sync("normal_day")
+            pipeline.process_scenario_sync("normal_day", use_llm=False)
         yield
         index.close()
 
@@ -57,7 +57,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
     app.state.llm_client = llm_client
     app.state.pipeline = pipeline
 
-    uploaded_frames_dir = Path(settings.scenarios_dir).parent / "uploaded_frames"
+    uploaded_frames_dir = Path(settings.uploaded_frames_dir)
     uploaded_frames_dir.mkdir(parents=True, exist_ok=True)
     app.mount(
         "/api/uploaded_frames",
@@ -65,8 +65,22 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
         name="uploaded_frames",
     )
 
+    def _ensure_scenario_indexed(scenario_id: Optional[str]) -> Optional[str]:
+        target = _resolve_scenario(index, scenario_id)
+        if target is None and seed_demo:
+            pipeline.process_scenario_sync("normal_day", use_llm=False)
+            target = "normal_day"
+        elif target and target != "all" and index.get_latest_run(target) is None:
+            try:
+                load_scenario(target)
+                pipeline.process_scenario_sync(target, use_llm=False)
+            except FileNotFoundError:
+                pass
+        return target
+
     @app.get("/health")
     def health():
+        _ensure_scenario_indexed(None)
         latest = index.get_latest_run()
         active_sid = latest["scenario_id"] if latest else None
         frames = index.query_frames(scenario_id=active_sid, limit=500) if active_sid else []
@@ -120,15 +134,58 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
 
         try:
             describer = llm_client.describe_image if llm_client.is_available else None
-            scenario = sample_video_frames(
-                video_path=tmp_path,
-                scenario_id="uploaded_video",
-                max_frames=max_frames,
-                fps_sample=1.0,
-                llm_describer=describer,
-            )
+            if suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                import base64
+                from .config import PROPERTY_ZONES
+                from .models import ScenarioFile, SimulationFrame, Telemetry
+
+                zone_meta = PROPERTY_ZONES["main_gate"]
+                b64 = base64.b64encode(content).decode("ascii")
+                desc = (
+                    describer(b64, zone_meta["label"], "2026-12-18T14:00:00")
+                    if describer
+                    else "Uploaded surveillance snapshot over Main Gate."
+                )
+                out_dir = uploaded_frames_dir / "uploaded_video"
+                out_dir.mkdir(parents=True, exist_ok=True)
+                out_img = out_dir / f"uploaded_f001{suffix.lower()}"
+                out_img.write_bytes(content)
+                scenario = ScenarioFile(
+                    scenario_id="uploaded_video",
+                    title="Uploaded Snapshot",
+                    description="Uploaded surveillance image frame.",
+                    frames=[
+                        SimulationFrame(
+                            frame_id="uploaded_f001",
+                            timestamp="2026-12-18T14:00:00",
+                            telemetry=Telemetry(
+                                lat=zone_meta["lat"],
+                                lon=zone_meta["lon"],
+                                altitude_m=24.0,
+                                zone="main_gate",
+                                battery_pct=92.0,
+                                speed=0.0,
+                            ),
+                            description=desc or "Uploaded surveillance snapshot over Main Gate.",
+                            image_path=f"/api/uploaded_frames/uploaded_video/{out_img.name}",
+                        )
+                    ],
+                )
+            else:
+                scenario = sample_video_frames(
+                    video_path=tmp_path,
+                    scenario_id="uploaded_video",
+                    max_frames=max_frames,
+                    fps_sample=1.0,
+                    llm_describer=describer,
+                )
             result = pipeline.process_scenario_sync("uploaded_video", scenario_obj=scenario)
             return result
+        except ModuleNotFoundError as exc:
+            raise HTTPException(
+                status_code=400,
+                detail="Multi-frame video decoding requires OpenCV (available locally/Docker, or enable VERCEL_SUPPORT_LARGE_FUNCTIONS=1 with opencv-python-headless). You can also upload a .jpg/.png frame directly.",
+            ) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         finally:
@@ -136,17 +193,17 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
 
     @app.get("/logs")
     def get_logs(scenario_id: Optional[str] = None, limit: int = Query(default=300, ge=1, le=1000)):
-        target = _resolve_scenario(index, scenario_id)
+        target = _ensure_scenario_indexed(scenario_id)
         return [l.model_dump() for l in index.get_logs(scenario_id=target, limit=limit)]
 
     @app.get("/alerts")
     def get_alerts(scenario_id: Optional[str] = None, severity: Optional[str] = None):
-        target = _resolve_scenario(index, scenario_id)
+        target = _ensure_scenario_indexed(scenario_id)
         return [a.model_dump() for a in index.get_alerts(scenario_id=target, severity=severity)]
 
     @app.get("/tracks")
     def get_tracks(scenario_id: Optional[str] = None):
-        target = _resolve_scenario(index, scenario_id)
+        target = _ensure_scenario_indexed(scenario_id)
         latest = index.get_latest_run(target)
         return {
             "scenario_id": target,
@@ -165,7 +222,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
         scenario_id: Optional[str] = None,
         limit: int = Query(default=150, ge=1, le=500),
     ):
-        target = _resolve_scenario(index, scenario_id)
+        target = _ensure_scenario_indexed(scenario_id)
         return index.query_frames(
             scenario_id=target,
             from_ts=from_ts,
@@ -179,7 +236,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
 
     @app.get("/summary")
     def get_summary(scenario_id: Optional[str] = None):
-        target = _resolve_scenario(index, scenario_id)
+        target = _ensure_scenario_indexed(scenario_id)
         run = index.get_latest_run(target)
         if not run:
             return {
@@ -195,6 +252,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
 
     @app.post("/ask", response_model=AskResponse)
     def ask_agent(req: AskRequest):
+        _ensure_scenario_indexed(req.scenario_id)
         return answer_question(
             question=req.question,
             index=index,

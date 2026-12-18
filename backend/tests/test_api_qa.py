@@ -125,3 +125,23 @@ def test_hybrid_embedding_reranking(tmp_path: Path):
     ranked = idx.query_frames(scenario_id="emb", q="truck", query_embedding=[1.0, 0.0])
     assert ranked[0]["frame_id"] == "e2"
     idx.close()
+
+
+def test_serverless_lazy_hydration_and_image_upload(tmp_path: Path):
+    app = create_app(db_path=str(tmp_path / "cold.db"), seed_demo=False)
+    with TestClient(app) as client:
+        # Fresh cold start querying midnight_intruder lazily seeds & returns alerts
+        alerts = client.get("/alerts?scenario_id=midnight_intruder").json()
+        assert any(a["rule_id"] == "loitering_gate_perimeter" for a in alerts)
+
+        # Single-frame JPG upload works without OpenCV
+        img_bytes = np.zeros((64, 64, 3), dtype=np.uint8)
+        ok, buf = cv2.imencode(".jpg", img_bytes)
+        assert ok
+        resp = client.post(
+            "/video/upload",
+            files={"file": ("snap.jpg", buf.tobytes(), "image/jpeg")},
+        )
+        assert resp.status_code == 200
+        assert resp.json()["scenario_id"] == "uploaded_video"
+        assert resp.json()["frame_count"] == 1

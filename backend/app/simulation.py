@@ -94,7 +94,7 @@ def sample_video_frames(
     base_time = datetime(2026, 12, 18, 14, 0, 0)
     sampled: list[SimulationFrame] = []
 
-    frame_dir = Path(settings.scenarios_dir).parent / "uploaded_frames" / scenario_id
+    frame_dir = Path(settings.uploaded_frames_dir) / scenario_id
     frame_dir.mkdir(parents=True, exist_ok=True)
 
     idx = 0

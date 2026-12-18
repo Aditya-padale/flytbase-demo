@@ -115,7 +115,7 @@ export default function TopBar({
         <input
           ref={fileInputRef}
           type="file"
-          accept="video/*"
+          accept="video/*,image/*"
           style={{ display: "none" }}
           onChange={(e) => {
             const file = e.target.files?.[0];

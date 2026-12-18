@@ -1,0 +1,9 @@
+# Lightweight runtime dependencies for Vercel Python Serverless (< 60 MB uncompressed).
+# For full local/Docker OpenCV + YOLOv8n video frame sampling, see backend/requirements.txt
+# (or uncomment opencv-python-headless + numpy below and set VERCEL_SUPPORT_LARGE_FUNCTIONS=1 on Vercel).
+fastapi>=0.115.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+pyyaml>=6.0.2
+google-genai>=1.0.0
+python-multipart>=0.0.12

@@ -1,10 +1,13 @@
 """Application configuration, property geometry, and environment settings."""
 
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = BASE_DIR.parent
+IS_SERVERLESS = bool(os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
+WRITABLE_DATA_DIR = Path("/tmp/flytbase_data") if IS_SERVERLESS else (BASE_DIR / "data")
 
 # Canonical property zones and map coordinates for the SVG property map & telemetry
 PROPERTY_ZONES = {
@@ -107,7 +110,8 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embed_model: str = "gemini-embedding-001"
-    db_path: str = str(BASE_DIR / "data" / "security_analyst.db")
+    db_path: str = str(WRITABLE_DATA_DIR / "security_analyst.db")
+    uploaded_frames_dir: str = str(WRITABLE_DATA_DIR / "uploaded_frames")
     rules_path: str = str(BASE_DIR / "config" / "alert_rules.yaml")
     scenarios_dir: str = str(BASE_DIR / "data" / "scenarios")
     enable_embeddings: bool = True
