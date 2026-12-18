@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: flytbase-drone-security-analyst
+    env: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: ENABLE_EMBEDDINGS
+        value: "true"
+      - key: DB_PATH
+        value: /tmp/security_analyst.db
