@@ -20,6 +20,7 @@ import AgentChat from "./components/AgentChat";
 
 export default function App() {
   const [mode, setMode] = useState("fallback");
+  const [geminiModel, setGeminiModel] = useState("gemini-3.5-flash-lite");
   const [scenarios, setScenarios] = useState([]);
   const [selectedScenario, setSelectedScenario] = useState("normal_day");
   const [frames, setFrames] = useState([]);
@@ -66,6 +67,7 @@ export default function App() {
       try {
         const [h, sc] = await Promise.all([fetchHealth(), fetchScenarios()]);
         setMode(h.mode || "fallback");
+        if (h.gemini_model) setGeminiModel(h.gemini_model);
         setScenarios(sc);
         const initialSid = h.active_scenario || sc[0]?.scenario_id || "normal_day";
         setSelectedScenario(initialSid);
@@ -232,6 +234,7 @@ export default function App() {
 
       <TopBar
         mode={mode}
+        geminiModel={geminiModel}
         scenarios={scenarios}
         selectedScenario={selectedScenario}
         onSelectScenario={handleSelectScenario}

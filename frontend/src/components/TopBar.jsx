@@ -3,6 +3,7 @@ import { Play, Pause, Radio, RotateCcw, Upload, Cpu, ShieldAlert } from "lucide-
 
 export default function TopBar({
   mode,
+  geminiModel,
   scenarios,
   selectedScenario,
   onSelectScenario,
@@ -40,7 +41,9 @@ export default function TopBar({
           )}
           <span className={`badge ${mode === "llm" ? "badge-llm" : "badge-fallback"}`}>
             <Cpu size={13} />
-            {mode === "llm" ? "LLM MODE // GEMINI 2.5 FLASH" : "FALLBACK MODE // DETERMINISTIC"}
+            {mode === "llm"
+              ? `LLM MODE // ${(geminiModel || "gemini-3.5-flash-lite").toUpperCase()}`
+              : "FALLBACK MODE // DETERMINISTIC"}
           </span>
         </div>
       </div>

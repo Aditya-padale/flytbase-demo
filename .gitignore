@@ -11,7 +11,8 @@ backend/data/uploaded_frames/
 
 # Env
 .env
-.env.local
+.env.*
+!.env.example
 
 # Node / Frontend
 frontend/node_modules/
