@@ -1,0 +1,1015 @@
+{
+  "scenario_id": "normal_day",
+  "title": "Normal Day Patrol",
+  "description": "Routine daytime property sweep with a recognized blue Ford F150 entering twice.",
+  "frames": [
+    {
+      "frame_id": "nd_001",
+      "timestamp": "2026-12-18T11:45:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.0,
+        "zone": "main_gate",
+        "battery_pct": 96.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_002",
+      "timestamp": "2026-12-18T11:45:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 25.5,
+        "zone": "main_gate",
+        "battery_pct": 95.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_003",
+      "timestamp": "2026-12-18T11:45:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 27.0,
+        "zone": "main_gate",
+        "battery_pct": 95.1,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_004",
+      "timestamp": "2026-12-18T11:45:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 28.5,
+        "zone": "parking_lot",
+        "battery_pct": 94.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_005",
+      "timestamp": "2026-12-18T11:46:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.0,
+        "zone": "main_building",
+        "battery_pct": 94.2,
+        "speed": 4.5
+      },
+      "description": "Daytime courier person walking toward main building entrance with a parcel.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_006",
+      "timestamp": "2026-12-18T11:46:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 25.5,
+        "zone": "main_building",
+        "battery_pct": 93.8,
+        "speed": 4.5
+      },
+      "description": "Delivery person walking back toward main gate after drop-off.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_007",
+      "timestamp": "2026-12-18T11:46:30",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 27.0,
+        "zone": "garage",
+        "battery_pct": 93.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_008",
+      "timestamp": "2026-12-18T11:46:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 28.5,
+        "zone": "garage",
+        "battery_pct": 92.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_009",
+      "timestamp": "2026-12-18T11:47:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.0,
+        "zone": "garage",
+        "battery_pct": 92.4,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_010",
+      "timestamp": "2026-12-18T11:47:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 25.5,
+        "zone": "main_building",
+        "battery_pct": 92.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_011",
+      "timestamp": "2026-12-18T11:47:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 27.0,
+        "zone": "main_gate",
+        "battery_pct": 91.5,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 pickup truck entering through the main gate during daytime shift.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_012",
+      "timestamp": "2026-12-18T11:47:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 28.5,
+        "zone": "parking_lot",
+        "battery_pct": 91.0,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 driving across the parking lot toward the service bay.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_013",
+      "timestamp": "2026-12-18T11:48:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.0,
+        "zone": "garage",
+        "battery_pct": 90.6,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 stopped briefly outside the garage while driver checks equipment.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_014",
+      "timestamp": "2026-12-18T11:48:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 25.5,
+        "zone": "main_gate",
+        "battery_pct": 90.2,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 exiting via the main gate onto the access road.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_015",
+      "timestamp": "2026-12-18T11:48:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 27.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 89.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_016",
+      "timestamp": "2026-12-18T11:48:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 28.5,
+        "zone": "main_gate",
+        "battery_pct": 89.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_017",
+      "timestamp": "2026-12-18T11:49:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.0,
+        "zone": "main_gate",
+        "battery_pct": 88.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_018",
+      "timestamp": "2026-12-18T11:49:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 25.5,
+        "zone": "main_gate",
+        "battery_pct": 88.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_019",
+      "timestamp": "2026-12-18T11:49:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 27.0,
+        "zone": "parking_lot",
+        "battery_pct": 87.9,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_020",
+      "timestamp": "2026-12-18T11:49:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 28.5,
+        "zone": "parking_lot",
+        "battery_pct": 87.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_021",
+      "timestamp": "2026-12-18T11:50:00",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.0,
+        "zone": "parking_lot",
+        "battery_pct": 87.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_022",
+      "timestamp": "2026-12-18T11:50:15",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 25.5,
+        "zone": "garage",
+        "battery_pct": 86.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_023",
+      "timestamp": "2026-12-18T11:50:30",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 27.0,
+        "zone": "garage",
+        "battery_pct": 86.1,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_024",
+      "timestamp": "2026-12-18T11:50:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 28.5,
+        "zone": "garage",
+        "battery_pct": 85.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_025",
+      "timestamp": "2026-12-18T11:51:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.0,
+        "zone": "main_building",
+        "battery_pct": 85.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_026",
+      "timestamp": "2026-12-18T11:51:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 25.5,
+        "zone": "main_building",
+        "battery_pct": 84.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_027",
+      "timestamp": "2026-12-18T11:51:30",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 27.0,
+        "zone": "main_building",
+        "battery_pct": 84.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_028",
+      "timestamp": "2026-12-18T11:51:45",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 28.5,
+        "zone": "perimeter_fence",
+        "battery_pct": 83.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_029",
+      "timestamp": "2026-12-18T11:52:00",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 83.4,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_030",
+      "timestamp": "2026-12-18T11:52:15",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 25.5,
+        "zone": "perimeter_fence",
+        "battery_pct": 83.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_031",
+      "timestamp": "2026-12-18T11:52:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 27.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 82.5,
+        "speed": 4.5
+      },
+      "description": "Facility technician walking along the west perimeter fence for routine inspection.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_032",
+      "timestamp": "2026-12-18T11:52:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 28.5,
+        "zone": "main_gate",
+        "battery_pct": 82.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_033",
+      "timestamp": "2026-12-18T11:53:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.0,
+        "zone": "main_gate",
+        "battery_pct": 81.6,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_034",
+      "timestamp": "2026-12-18T11:53:15",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 25.5,
+        "zone": "parking_lot",
+        "battery_pct": 81.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_035",
+      "timestamp": "2026-12-18T11:53:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 27.0,
+        "zone": "parking_lot",
+        "battery_pct": 80.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_036",
+      "timestamp": "2026-12-18T11:53:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 28.5,
+        "zone": "parking_lot",
+        "battery_pct": 80.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_037",
+      "timestamp": "2026-12-18T11:54:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.0,
+        "zone": "garage",
+        "battery_pct": 79.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_038",
+      "timestamp": "2026-12-18T11:54:15",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 25.5,
+        "zone": "garage",
+        "battery_pct": 79.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_039",
+      "timestamp": "2026-12-18T11:54:30",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 27.0,
+        "zone": "garage",
+        "battery_pct": 78.9,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_040",
+      "timestamp": "2026-12-18T11:54:45",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 28.5,
+        "zone": "main_building",
+        "battery_pct": 78.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_041",
+      "timestamp": "2026-12-18T11:55:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.0,
+        "zone": "main_building",
+        "battery_pct": 78.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_042",
+      "timestamp": "2026-12-18T11:55:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 25.5,
+        "zone": "main_building",
+        "battery_pct": 77.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_043",
+      "timestamp": "2026-12-18T11:55:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 27.0,
+        "zone": "parking_lot",
+        "battery_pct": 77.1,
+        "speed": 4.5
+      },
+      "description": "Silver Toyota Camry parked motionless in visitor stall; no active movement.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_044",
+      "timestamp": "2026-12-18T11:55:45",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 28.5,
+        "zone": "perimeter_fence",
+        "battery_pct": 76.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_045",
+      "timestamp": "2026-12-18T11:56:00",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 76.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_046",
+      "timestamp": "2026-12-18T11:56:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 25.5,
+        "zone": "main_gate",
+        "battery_pct": 75.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_047",
+      "timestamp": "2026-12-18T11:56:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 27.0,
+        "zone": "main_gate",
+        "battery_pct": 75.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_048",
+      "timestamp": "2026-12-18T11:56:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 28.5,
+        "zone": "main_gate",
+        "battery_pct": 74.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_049",
+      "timestamp": "2026-12-18T11:57:00",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.0,
+        "zone": "parking_lot",
+        "battery_pct": 74.4,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_050",
+      "timestamp": "2026-12-18T11:57:15",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 25.5,
+        "zone": "parking_lot",
+        "battery_pct": 74.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_051",
+      "timestamp": "2026-12-18T11:57:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 27.0,
+        "zone": "parking_lot",
+        "battery_pct": 73.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_052",
+      "timestamp": "2026-12-18T11:57:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 28.5,
+        "zone": "garage",
+        "battery_pct": 73.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_053",
+      "timestamp": "2026-12-18T11:58:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.0,
+        "zone": "garage",
+        "battery_pct": 72.6,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_054",
+      "timestamp": "2026-12-18T11:58:15",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 25.5,
+        "zone": "garage",
+        "battery_pct": 72.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_055",
+      "timestamp": "2026-12-18T11:58:30",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 27.0,
+        "zone": "main_building",
+        "battery_pct": 71.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_056",
+      "timestamp": "2026-12-18T11:58:45",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 28.5,
+        "zone": "main_building",
+        "battery_pct": 71.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_057",
+      "timestamp": "2026-12-18T11:59:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.0,
+        "zone": "main_building",
+        "battery_pct": 70.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_058",
+      "timestamp": "2026-12-18T11:59:15",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 25.5,
+        "zone": "perimeter_fence",
+        "battery_pct": 70.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Perimeter Fence; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_059",
+      "timestamp": "2026-12-18T11:59:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 27.0,
+        "zone": "main_gate",
+        "battery_pct": 69.9,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 entering through the main gate for midday supply run.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_060",
+      "timestamp": "2026-12-18T11:59:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 28.5,
+        "zone": "parking_lot",
+        "battery_pct": 69.5,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 crossing the parking lot toward the garage apron.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_061",
+      "timestamp": "2026-12-18T12:00:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.0,
+        "zone": "garage",
+        "battery_pct": 69.0,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 spotted at garage unloading maintenance tools; driver walking beside truck.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_062",
+      "timestamp": "2026-12-18T12:00:15",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 25.5,
+        "zone": "garage",
+        "battery_pct": 68.5,
+        "speed": 4.5
+      },
+      "description": "Blue Ford F150 parked in garage bay; routine daytime activity.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_063",
+      "timestamp": "2026-12-18T12:00:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 27.0,
+        "zone": "main_gate",
+        "battery_pct": 68.1,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Gate; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_064",
+      "timestamp": "2026-12-18T12:00:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 28.5,
+        "zone": "parking_lot",
+        "battery_pct": 67.7,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_065",
+      "timestamp": "2026-12-18T12:01:00",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.0,
+        "zone": "parking_lot",
+        "battery_pct": 67.2,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_066",
+      "timestamp": "2026-12-18T12:01:15",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 25.5,
+        "zone": "parking_lot",
+        "battery_pct": 66.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Parking Lot; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_067",
+      "timestamp": "2026-12-18T12:01:30",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 27.0,
+        "zone": "garage",
+        "battery_pct": 66.3,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_068",
+      "timestamp": "2026-12-18T12:01:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 28.5,
+        "zone": "garage",
+        "battery_pct": 65.8,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_069",
+      "timestamp": "2026-12-18T12:02:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.0,
+        "zone": "garage",
+        "battery_pct": 65.4,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Garage; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_070",
+      "timestamp": "2026-12-18T12:02:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 25.5,
+        "zone": "main_building",
+        "battery_pct": 65.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_071",
+      "timestamp": "2026-12-18T12:02:30",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 27.0,
+        "zone": "main_building",
+        "battery_pct": 64.5,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    },
+    {
+      "frame_id": "nd_072",
+      "timestamp": "2026-12-18T12:02:45",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 28.5,
+        "zone": "main_building",
+        "battery_pct": 64.0,
+        "speed": 4.5
+      },
+      "description": "Clear daytime sweep over Main Building; perimeter quiet and normal.",
+      "image_path": null
+    }
+  ]
+}

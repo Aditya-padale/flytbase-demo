@@ -1,0 +1,1015 @@
+{
+  "scenario_id": "midnight_intruder",
+  "title": "Midnight Intruder",
+  "description": "Person loitering at main gate starting at 00:01 followed by an unknown dark sedan.",
+  "frames": [
+    {
+      "frame_id": "mi_001",
+      "timestamp": "2026-12-18T23:55:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 22.0,
+        "zone": "main_building",
+        "battery_pct": 91.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_002",
+      "timestamp": "2026-12-18T23:55:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 23.2,
+        "zone": "main_building",
+        "battery_pct": 90.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_003",
+      "timestamp": "2026-12-18T23:55:30",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.4,
+        "zone": "main_building",
+        "battery_pct": 90.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_004",
+      "timestamp": "2026-12-18T23:55:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 22.0,
+        "zone": "garage",
+        "battery_pct": 89.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_005",
+      "timestamp": "2026-12-18T23:56:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 23.2,
+        "zone": "garage",
+        "battery_pct": 89.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_006",
+      "timestamp": "2026-12-18T23:56:15",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.4,
+        "zone": "garage",
+        "battery_pct": 88.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_007",
+      "timestamp": "2026-12-18T23:56:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 22.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 88.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_008",
+      "timestamp": "2026-12-18T23:56:45",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 23.2,
+        "zone": "perimeter_fence",
+        "battery_pct": 87.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_009",
+      "timestamp": "2026-12-18T23:57:00",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.4,
+        "zone": "perimeter_fence",
+        "battery_pct": 87.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_010",
+      "timestamp": "2026-12-18T23:57:15",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 22.0,
+        "zone": "parking_lot",
+        "battery_pct": 86.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_011",
+      "timestamp": "2026-12-18T23:57:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 23.2,
+        "zone": "parking_lot",
+        "battery_pct": 86.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_012",
+      "timestamp": "2026-12-18T23:57:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.4,
+        "zone": "parking_lot",
+        "battery_pct": 85.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_013",
+      "timestamp": "2026-12-18T23:58:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 85.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Gate; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_014",
+      "timestamp": "2026-12-18T23:58:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 84.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Gate; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_015",
+      "timestamp": "2026-12-18T23:58:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 84.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Gate; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_016",
+      "timestamp": "2026-12-18T23:58:45",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 22.0,
+        "zone": "main_building",
+        "battery_pct": 83.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_017",
+      "timestamp": "2026-12-18T23:59:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 23.2,
+        "zone": "main_building",
+        "battery_pct": 83.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_018",
+      "timestamp": "2026-12-18T23:59:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.4,
+        "zone": "main_building",
+        "battery_pct": 82.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_019",
+      "timestamp": "2026-12-18T23:59:30",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 22.0,
+        "zone": "garage",
+        "battery_pct": 82.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_020",
+      "timestamp": "2026-12-18T23:59:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 23.2,
+        "zone": "garage",
+        "battery_pct": 81.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_021",
+      "timestamp": "2026-12-19T00:00:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.4,
+        "zone": "garage",
+        "battery_pct": 81.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_022",
+      "timestamp": "2026-12-19T00:00:15",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 22.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 80.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_023",
+      "timestamp": "2026-12-19T00:00:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 23.2,
+        "zone": "perimeter_fence",
+        "battery_pct": 80.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_024",
+      "timestamp": "2026-12-19T00:00:45",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.4,
+        "zone": "perimeter_fence",
+        "battery_pct": 79.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_025",
+      "timestamp": "2026-12-19T00:01:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 79.0,
+        "speed": 1.5
+      },
+      "description": "Person detected standing near the locked main gate keypad at 00:01.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_026",
+      "timestamp": "2026-12-19T00:01:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 78.5,
+        "speed": 1.5
+      },
+      "description": "Unidentified person pacing and loitering outside the main gate under floodlights.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_027",
+      "timestamp": "2026-12-19T00:01:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 78.0,
+        "speed": 1.5
+      },
+      "description": "Unidentified person pacing and loitering outside the main gate under floodlights.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_028",
+      "timestamp": "2026-12-19T00:01:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 77.5,
+        "speed": 1.5
+      },
+      "description": "Unidentified person pacing and loitering outside the main gate under floodlights.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_029",
+      "timestamp": "2026-12-19T00:02:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 77.0,
+        "speed": 1.5
+      },
+      "description": "Unidentified person pacing and loitering outside the main gate under floodlights.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_030",
+      "timestamp": "2026-12-19T00:02:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 76.5,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_031",
+      "timestamp": "2026-12-19T00:02:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 76.0,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_032",
+      "timestamp": "2026-12-19T00:02:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 75.5,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_033",
+      "timestamp": "2026-12-19T00:03:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 75.0,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_034",
+      "timestamp": "2026-12-19T00:03:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 74.5,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_035",
+      "timestamp": "2026-12-19T00:03:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 74.0,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_036",
+      "timestamp": "2026-12-19T00:03:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 73.5,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_037",
+      "timestamp": "2026-12-19T00:04:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 73.0,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_038",
+      "timestamp": "2026-12-19T00:04:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 72.5,
+        "speed": 1.5
+      },
+      "description": "Same person still loitering at main gate, peering over the barrier.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_039",
+      "timestamp": "2026-12-19T00:04:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.4,
+        "zone": "perimeter_fence",
+        "battery_pct": 72.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_040",
+      "timestamp": "2026-12-19T00:04:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 22.0,
+        "zone": "parking_lot",
+        "battery_pct": 71.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_041",
+      "timestamp": "2026-12-19T00:05:00",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 71.0,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan with headlights off slowing near Main Gate after midnight.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_042",
+      "timestamp": "2026-12-19T00:05:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 70.5,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan with headlights off slowing near Main Gate after midnight.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_043",
+      "timestamp": "2026-12-19T00:05:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 70.0,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan with headlights off slowing near Main Gate after midnight.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_044",
+      "timestamp": "2026-12-19T00:05:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 23.2,
+        "zone": "parking_lot",
+        "battery_pct": 69.5,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan with headlights off slowing near Parking Lot after midnight.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_045",
+      "timestamp": "2026-12-19T00:06:00",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.4,
+        "zone": "parking_lot",
+        "battery_pct": 69.0,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan with headlights off slowing near Parking Lot after midnight.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_046",
+      "timestamp": "2026-12-19T00:06:15",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 22.0,
+        "zone": "parking_lot",
+        "battery_pct": 68.5,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan with headlights off slowing near Parking Lot after midnight.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_047",
+      "timestamp": "2026-12-19T00:06:30",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 23.2,
+        "zone": "main_building",
+        "battery_pct": 68.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_048",
+      "timestamp": "2026-12-19T00:06:45",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.4,
+        "zone": "main_building",
+        "battery_pct": 67.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_049",
+      "timestamp": "2026-12-19T00:07:00",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 22.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 67.0,
+        "speed": 4.2
+      },
+      "description": "Person walking along the darkened north perimeter fence inside restricted boundary.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_050",
+      "timestamp": "2026-12-19T00:07:15",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 23.2,
+        "zone": "perimeter_fence",
+        "battery_pct": 66.5,
+        "speed": 4.2
+      },
+      "description": "Person walking along the darkened north perimeter fence inside restricted boundary.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_051",
+      "timestamp": "2026-12-19T00:07:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.4,
+        "zone": "perimeter_fence",
+        "battery_pct": 66.0,
+        "speed": 4.2
+      },
+      "description": "Person walking along the darkened north perimeter fence inside restricted boundary.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_052",
+      "timestamp": "2026-12-19T00:07:45",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 22.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 65.5,
+        "speed": 4.2
+      },
+      "description": "Person walking along the darkened north perimeter fence inside restricted boundary.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_053",
+      "timestamp": "2026-12-19T00:08:00",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 23.2,
+        "zone": "perimeter_fence",
+        "battery_pct": 65.0,
+        "speed": 4.2
+      },
+      "description": "Person walking along the darkened north perimeter fence inside restricted boundary.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_054",
+      "timestamp": "2026-12-19T00:08:15",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.4,
+        "zone": "perimeter_fence",
+        "battery_pct": 64.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_055",
+      "timestamp": "2026-12-19T00:08:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 22.0,
+        "zone": "parking_lot",
+        "battery_pct": 64.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_056",
+      "timestamp": "2026-12-19T00:08:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 63.5,
+        "speed": 4.2
+      },
+      "description": "Unknown dark sedan reversing out of the main gate onto public road.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_057",
+      "timestamp": "2026-12-19T00:09:00",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.4,
+        "zone": "parking_lot",
+        "battery_pct": 63.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_058",
+      "timestamp": "2026-12-19T00:09:15",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 22.0,
+        "zone": "main_gate",
+        "battery_pct": 62.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Gate; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_059",
+      "timestamp": "2026-12-19T00:09:30",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 23.2,
+        "zone": "main_gate",
+        "battery_pct": 62.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Gate; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_060",
+      "timestamp": "2026-12-19T00:09:45",
+      "telemetry": {
+        "lat": 37.4212,
+        "lon": -122.084,
+        "altitude_m": 24.4,
+        "zone": "main_gate",
+        "battery_pct": 61.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Gate; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_061",
+      "timestamp": "2026-12-19T00:10:00",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 22.0,
+        "zone": "main_building",
+        "battery_pct": 61.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_062",
+      "timestamp": "2026-12-19T00:10:15",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 23.2,
+        "zone": "main_building",
+        "battery_pct": 60.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_063",
+      "timestamp": "2026-12-19T00:10:30",
+      "telemetry": {
+        "lat": 37.4221,
+        "lon": -122.0841,
+        "altitude_m": 24.4,
+        "zone": "main_building",
+        "battery_pct": 60.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Main Building; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_064",
+      "timestamp": "2026-12-19T00:10:45",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 22.0,
+        "zone": "garage",
+        "battery_pct": 59.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_065",
+      "timestamp": "2026-12-19T00:11:00",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 23.2,
+        "zone": "garage",
+        "battery_pct": 59.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_066",
+      "timestamp": "2026-12-19T00:11:15",
+      "telemetry": {
+        "lat": 37.4222,
+        "lon": -122.0833,
+        "altitude_m": 24.4,
+        "zone": "garage",
+        "battery_pct": 58.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Garage; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_067",
+      "timestamp": "2026-12-19T00:11:30",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 22.0,
+        "zone": "perimeter_fence",
+        "battery_pct": 58.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_068",
+      "timestamp": "2026-12-19T00:11:45",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 23.2,
+        "zone": "perimeter_fence",
+        "battery_pct": 57.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_069",
+      "timestamp": "2026-12-19T00:12:00",
+      "telemetry": {
+        "lat": 37.4226,
+        "lon": -122.0847,
+        "altitude_m": 24.4,
+        "zone": "perimeter_fence",
+        "battery_pct": 57.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Perimeter Fence; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_070",
+      "timestamp": "2026-12-19T00:12:15",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 22.0,
+        "zone": "parking_lot",
+        "battery_pct": 56.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_071",
+      "timestamp": "2026-12-19T00:12:30",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 23.2,
+        "zone": "parking_lot",
+        "battery_pct": 56.0,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    },
+    {
+      "frame_id": "mi_072",
+      "timestamp": "2026-12-19T00:12:45",
+      "telemetry": {
+        "lat": 37.4216,
+        "lon": -122.0835,
+        "altitude_m": 24.4,
+        "zone": "parking_lot",
+        "battery_pct": 55.5,
+        "speed": 4.2
+      },
+      "description": "Night thermal-optical patrol over Parking Lot; area appears clear.",
+      "image_path": null
+    }
+  ]
+}
