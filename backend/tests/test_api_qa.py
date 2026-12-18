@@ -145,3 +145,14 @@ def test_serverless_lazy_hydration_and_image_upload(tmp_path: Path):
         assert resp.status_code == 200
         assert resp.json()["scenario_id"] == "uploaded_video"
         assert resp.json()["frame_count"] == 1
+
+        # Verify /api/* prefix routes match root routes for Vercel Services rewrites
+        api_health = client.get("/api/health")
+        assert api_health.status_code == 200
+        assert api_health.json()["status"] == "ok"
+        api_ask = client.post(
+            "/api/ask",
+            json={"question": "Was a red bicycle seen?", "scenario_id": "normal_day"},
+        )
+        assert api_ask.status_code == 200
+        assert "not seen" in api_ask.json()["answer"].lower()

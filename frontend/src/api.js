@@ -1,41 +1,41 @@
 const API_BASE = import.meta.env.VITE_API_URL || "";
 
 export async function fetchHealth() {
-  const res = await fetch(`${API_BASE}/health`);
+  const res = await fetch(`${API_BASE}/api/health`);
   if (!res.ok) throw new Error("Failed to fetch health");
   return res.json();
 }
 
 export async function fetchScenarios() {
-  const res = await fetch(`${API_BASE}/scenarios`);
+  const res = await fetch(`${API_BASE}/api/scenarios`);
   if (!res.ok) throw new Error("Failed to fetch scenarios");
   return res.json();
 }
 
 export async function fetchSummary(scenarioId) {
   const qs = scenarioId ? `?scenario_id=${encodeURIComponent(scenarioId)}` : "";
-  const res = await fetch(`${API_BASE}/summary${qs}`);
+  const res = await fetch(`${API_BASE}/api/summary${qs}`);
   if (!res.ok) throw new Error("Failed to fetch summary");
   return res.json();
 }
 
 export async function fetchAlerts(scenarioId) {
   const qs = scenarioId ? `?scenario_id=${encodeURIComponent(scenarioId)}` : "";
-  const res = await fetch(`${API_BASE}/alerts${qs}`);
+  const res = await fetch(`${API_BASE}/api/alerts${qs}`);
   if (!res.ok) throw new Error("Failed to fetch alerts");
   return res.json();
 }
 
 export async function fetchLogs(scenarioId) {
   const qs = scenarioId ? `?scenario_id=${encodeURIComponent(scenarioId)}` : "";
-  const res = await fetch(`${API_BASE}/logs${qs}`);
+  const res = await fetch(`${API_BASE}/api/logs${qs}`);
   if (!res.ok) throw new Error("Failed to fetch logs");
   return res.json();
 }
 
 export async function fetchTracks(scenarioId) {
   const qs = scenarioId ? `?scenario_id=${encodeURIComponent(scenarioId)}` : "";
-  const res = await fetch(`${API_BASE}/tracks${qs}`);
+  const res = await fetch(`${API_BASE}/api/tracks${qs}`);
   if (!res.ok) throw new Error("Failed to fetch tracks");
   return res.json();
 }
@@ -47,13 +47,13 @@ export async function queryFrames(params = {}) {
       search.set(k, String(v).trim());
     }
   });
-  const res = await fetch(`${API_BASE}/frames?${search.toString()}`);
+  const res = await fetch(`${API_BASE}/api/frames?${search.toString()}`);
   if (!res.ok) throw new Error("Failed to query frames");
   return res.json();
 }
 
 export async function askAgent(question, scenarioId) {
-  const res = await fetch(`${API_BASE}/ask`, {
+  const res = await fetch(`${API_BASE}/api/ask`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, scenario_id: scenarioId }),
@@ -65,7 +65,7 @@ export async function askAgent(question, scenarioId) {
 export async function uploadVideo(file) {
   const form = new FormData();
   form.append("file", file);
-  const res = await fetch(`${API_BASE}/video/upload?max_frames=24`, {
+  const res = await fetch(`${API_BASE}/api/video/upload?max_frames=24`, {
     method: "POST",
     body: form,
   });
@@ -77,12 +77,12 @@ export async function uploadVideo(file) {
 }
 
 /**
- * Stream a scenario via POST /scenario/{id}/run SSE endpoint.
+ * Stream a scenario via POST /api/scenario/{id}/run SSE endpoint.
  * Calls onEvent(eventName, parsedData) as frames arrive.
  */
 export async function streamScenarioSSE(scenarioId, delayMs, onEvent, abortSignal) {
   const res = await fetch(
-    `${API_BASE}/scenario/${encodeURIComponent(scenarioId)}/run?delay_ms=${delayMs}`,
+    `${API_BASE}/api/scenario/${encodeURIComponent(scenarioId)}/run?delay_ms=${delayMs}`,
     {
       method: "POST",
       signal: abortSignal,

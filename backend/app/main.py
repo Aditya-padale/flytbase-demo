@@ -2,21 +2,22 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import PROJECT_ROOT, settings
+from .config import PROJECT_ROOT, PROPERTY_ZONES, settings
 from .index import FrameIndex
 from .llm import GeminiClient
-from .models import AskRequest, AskResponse
+from .models import AskRequest, AskResponse, ScenarioFile, SimulationFrame, Telemetry
 from .pipeline import SecurityPipeline
 from .qa import answer_question
 from .simulation import build_default_scenarios, list_scenarios, load_scenario, sample_video_frames
@@ -30,7 +31,6 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        # Ensure scenario JSON files exist and seed default run so deployed link works immediately
         scenarios_dir = Path(settings.scenarios_dir)
         if not list(scenarios_dir.glob("*.json")):
             build_default_scenarios(str(scenarios_dir))
@@ -78,7 +78,9 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
                 pass
         return target
 
-    @app.get("/health")
+    router = APIRouter()
+
+    @router.get("/health")
     def health():
         _ensure_scenario_indexed(None)
         latest = index.get_latest_run()
@@ -94,11 +96,11 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
             "alerts_count": len(alerts),
         }
 
-    @app.get("/scenarios")
+    @router.get("/scenarios")
     def get_scenarios():
         return [s.model_dump() for s in list_scenarios()]
 
-    @app.post("/scenario/{scenario_id}/run")
+    @router.post("/scenario/{scenario_id}/run")
     async def run_scenario(
         scenario_id: str,
         delay_ms: int = Query(default=60, ge=0, le=2000),
@@ -121,7 +123,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
 
         return StreamingResponse(event_generator(), media_type="text/event-stream")
 
-    @app.post("/video/upload")
+    @router.post("/video/upload")
     async def upload_video(
         file: UploadFile = File(...),
         max_frames: int = Query(default=24, ge=1, le=60),
@@ -135,10 +137,6 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
         try:
             describer = llm_client.describe_image if llm_client.is_available else None
             if suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
-                import base64
-                from .config import PROPERTY_ZONES
-                from .models import ScenarioFile, SimulationFrame, Telemetry
-
                 zone_meta = PROPERTY_ZONES["main_gate"]
                 b64 = base64.b64encode(content).decode("ascii")
                 desc = (
@@ -179,29 +177,28 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
                     fps_sample=1.0,
                     llm_describer=describer,
                 )
-            result = pipeline.process_scenario_sync("uploaded_video", scenario_obj=scenario)
-            return result
+            return pipeline.process_scenario_sync("uploaded_video", scenario_obj=scenario)
         except ModuleNotFoundError as exc:
             raise HTTPException(
                 status_code=400,
-                detail="Multi-frame video decoding requires OpenCV (available locally/Docker, or enable VERCEL_SUPPORT_LARGE_FUNCTIONS=1 with opencv-python-headless). You can also upload a .jpg/.png frame directly.",
+                detail="Multi-frame video decoding requires OpenCV (available locally/Docker, or enable VERCEL_SUPPORT_LARGE_FUNCTIONS=1). You can also upload a .jpg/.png frame directly.",
             ) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         finally:
             Path(tmp_path).unlink(missing_ok=True)
 
-    @app.get("/logs")
+    @router.get("/logs")
     def get_logs(scenario_id: Optional[str] = None, limit: int = Query(default=300, ge=1, le=1000)):
         target = _ensure_scenario_indexed(scenario_id)
         return [l.model_dump() for l in index.get_logs(scenario_id=target, limit=limit)]
 
-    @app.get("/alerts")
+    @router.get("/alerts")
     def get_alerts(scenario_id: Optional[str] = None, severity: Optional[str] = None):
         target = _ensure_scenario_indexed(scenario_id)
         return [a.model_dump() for a in index.get_alerts(scenario_id=target, severity=severity)]
 
-    @app.get("/tracks")
+    @router.get("/tracks")
     def get_tracks(scenario_id: Optional[str] = None):
         target = _ensure_scenario_indexed(scenario_id)
         latest = index.get_latest_run(target)
@@ -211,7 +208,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
             "rolling_summary": latest["rolling_summary"] if latest else "",
         }
 
-    @app.get("/frames")
+    @router.get("/frames")
     def get_frames(
         from_ts: Optional[str] = Query(default=None, alias="from"),
         to_ts: Optional[str] = Query(default=None, alias="to"),
@@ -234,7 +231,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
             limit=limit,
         )
 
-    @app.get("/summary")
+    @router.get("/summary")
     def get_summary(scenario_id: Optional[str] = None):
         target = _ensure_scenario_indexed(scenario_id)
         run = index.get_latest_run(target)
@@ -250,7 +247,7 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
             }
         return run
 
-    @app.post("/ask", response_model=AskResponse)
+    @router.post("/ask", response_model=AskResponse)
     def ask_agent(req: AskRequest):
         _ensure_scenario_indexed(req.scenario_id)
         return answer_question(
@@ -260,7 +257,11 @@ def create_app(db_path: Optional[str] = None, seed_demo: bool = True) -> FastAPI
             llm_client=llm_client,
         )
 
-    # Serve built React frontend in single-service deployments (Docker / Render)
+    # Mount routes both at root (for API spec & single-container deploy) and /api (for Vercel Services routing)
+    app.include_router(router)
+    app.include_router(router, prefix="/api")
+
+    # Serve built React frontend in single-service deployments (Docker / Render / local uvicorn)
     dist_dir = PROJECT_ROOT / "frontend" / "dist"
     if dist_dir.exists() and (dist_dir / "index.html").exists():
         assets_dir = dist_dir / "assets"
