@@ -1,0 +1,102 @@
+# Declarative security & telemetry alert rules for the Drone Security Analyst Agent
+rules:
+  - id: loitering_gate_perimeter
+    title: Loitering at Sensitive Perimeter
+    severity: warning
+    escalate_after_hours: critical
+    after_hours_start: 22
+    after_hours_end: 5
+    zones:
+      - main_gate
+      - perimeter_fence
+    condition: person_loitering
+    cooldown_frames: 12
+    message_template: "Person loitering at {zone_label} ({dwell_frames} frames / {dwell_seconds}s)."
+    default_action: "Dispatch security patrol to {zone_label} and activate floodlight/audio deterrence."
+
+  - id: restricted_zone_after_hours
+    title: Restricted Zone Activity After Hours
+    severity: warning
+    after_hours_start: 22
+    after_hours_end: 5
+    zones:
+      - garage
+      - main_building
+      - perimeter_fence
+    condition: activity_in_restricted_zone_after_hours
+    cooldown_frames: 10
+    message_template: "Unauthorized {subject} detected in restricted {zone_label} after hours."
+    default_action: "Verify authorized personnel roster and lock down {zone_label} access points."
+
+  - id: vehicle_repeat_sighting
+    title: Repeated Vehicle Entry (>2 Today)
+    severity: warning
+    condition: vehicle_entry_count_gt_2
+    min_entries: 3
+    cooldown_frames: 15
+    message_template: "{vehicle_label} observed entering {entry_count} times today (latest at {zone_label})."
+    default_action: "Flag {vehicle_label} in gate log and confirm reason for repeated property visits."
+
+  - id: unknown_vehicle_night
+    title: Unrecognised Vehicle at Night
+    severity: warning
+    after_hours_start: 22
+    after_hours_end: 5
+    condition: unknown_vehicle_at_night
+    cooldown_frames: 10
+    message_template: "Unrecognised vehicle ({vehicle_label}) spotted at {zone_label} during night hours."
+    default_action: "Keep drone tracking {vehicle_label} and alert on-duty guard to verify plates."
+
+  - id: hazard_keyword
+    title: Critical Fire / Smoke / Weapon Hazard
+    severity: critical
+    keywords:
+      - fire
+      - flame
+      - flames
+      - smoke
+      - weapon
+      - gun
+      - knife
+      - rifle
+    condition: hazard_keyword_detected
+    cooldown_frames: 8
+    message_template: "Critical hazard ({hazards}) detected near {zone_label}."
+    default_action: "Trigger immediate emergency response to {zone_label} and maintain safe thermal standoff."
+
+  - id: low_battery
+    title: Drone Low Battery
+    severity: warning
+    critical_threshold_pct: 12.0
+    threshold_pct: 20.0
+    condition: battery_below_threshold
+    cooldown_frames: 15
+    message_template: "Drone battery low at {battery_pct}% over {zone_label}."
+    default_action: "Initiate Return-to-Dock sequence immediately to preserve reserve power."
+
+  - id: altitude_out_of_band
+    title: Altitude Outside Safe Band
+    severity: warning
+    min_altitude_m: 8.0
+    max_altitude_m: 60.0
+    condition: altitude_outside_band
+    cooldown_frames: 8
+    message_template: "Drone altitude {altitude_m}m outside safe 8m-60m patrol band at {zone_label}."
+    default_action: "Command drone to stabilize altitude back into the 15m-35m patrol corridor."
+
+  - id: geofence_breach
+    title: Geofence Breach / Off-Route
+    severity: critical
+    condition: outside_geofence
+    cooldown_frames: 8
+    message_template: "Drone off-route outside property geofence ({lat}, {lon}) near {zone_label}."
+    default_action: "Engage geofence return-to-home override and verify wind/GPS link integrity."
+
+  - id: telemetry_gap
+    title: Telemetry Signal Gap
+    severity: warning
+    max_gap_seconds: 120.0
+    condition: telemetry_gap_exceeded
+    cooldown_frames: 3
+    message_template: "Telemetry gap of {gap_seconds}s detected prior to frame {frame_id} at {zone_label}."
+    default_action: "Inspect RF telemetry link health and verify buffered frame continuity."
