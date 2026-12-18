@@ -84,3 +84,44 @@ def test_video_upload_endpoint(tmp_path: Path):
         payload = resp.json()
         assert payload["scenario_id"] == "uploaded_video"
         assert payload["frame_count"] >= 2
+
+
+def test_normal_day_plain_english_1200_log_and_spa_root(tmp_path: Path):
+    app = create_app(db_path=str(tmp_path / "spa.db"), seed_demo=True)
+    with TestClient(app) as client:
+        logs = client.get("/logs?scenario_id=normal_day").json()
+        assert any("Blue Ford F150 spotted at garage, 12:00." in l["message"] for l in logs)
+
+        root = client.get("/")
+        assert root.status_code == 200
+        assert "FLYTBASE" in root.text
+
+
+def test_hybrid_embedding_reranking(tmp_path: Path):
+    from backend.app.index import FrameIndex
+    from backend.app.models import PerceptionResult, ProcessedFrame, SimulationFrame, Telemetry
+
+    idx = FrameIndex(str(tmp_path / "emb.db"))
+    tel = Telemetry(lat=37.4212, lon=-122.0840, altitude_m=24.0, zone="garage", battery_pct=80.0, speed=3.0)
+    f1 = ProcessedFrame(
+        frame_id="e1",
+        scenario_id="emb",
+        timestamp="2026-12-18T12:00:00",
+        telemetry=tel,
+        description="Truck parked near garage",
+        perception=PerceptionResult(zone="garage", events=["vehicle_parked"]),
+    )
+    f2 = ProcessedFrame(
+        frame_id="e2",
+        scenario_id="emb",
+        timestamp="2026-12-18T12:01:00",
+        telemetry=tel,
+        description="Truck moving near garage",
+        perception=PerceptionResult(zone="garage", events=["vehicle_entering"]),
+    )
+    idx.index_processed_frame(f1, embedding=[0.1, 0.9])
+    idx.index_processed_frame(f2, embedding=[0.95, 0.05])
+
+    ranked = idx.query_frames(scenario_id="emb", q="truck", query_embedding=[1.0, 0.0])
+    assert ranked[0]["frame_id"] == "e2"
+    idx.close()

@@ -128,6 +128,7 @@ class AgentMemory:
                     first_seen=frame.timestamp,
                     last_seen=frame.timestamp,
                     zones_visited=[zone],
+                    last_zone=zone,
                     frame_ids=[frame.frame_id],
                     currently_present=not is_exiting,
                     last_frame_idx=self.frame_index,
@@ -153,7 +154,7 @@ class AgentMemory:
                     or (gap >= self.reentry_gap_frames)
                     or (entity_id in self.exited_entities and is_entering)
                 )
-                prev_zone = track.zones_visited[-1] if track.zones_visited else None
+                prev_zone = track.last_zone
 
                 if reentered:
                     track.entry_count += 1
@@ -193,6 +194,7 @@ class AgentMemory:
 
                 track.last_seen = frame.timestamp
                 track.last_frame_idx = self.frame_index
+                track.last_zone = zone
                 if zone not in track.zones_visited:
                     track.zones_visited.append(zone)
                 track.frame_ids.append(frame.frame_id)

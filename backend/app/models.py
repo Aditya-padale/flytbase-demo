@@ -92,6 +92,7 @@ class EntityTrack(BaseModel):
     first_seen: str
     last_seen: str
     zones_visited: list[str] = Field(default_factory=list)
+    last_zone: Optional[str] = None
     frame_ids: list[str] = Field(default_factory=list)
     currently_present: bool = True
     last_frame_idx: int = 0
