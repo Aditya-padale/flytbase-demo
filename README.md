@@ -50,3 +50,4 @@ python backend/tests/print_report.py
 - `GET /frames?from=&to=&object=&zone=&severity=&q=` — SQLite FTS5 + hybrid search
 - `GET /summary` — One-sentence patrol summary
 - `POST /ask` — Grounded Q&A citing frame IDs (`"Not seen"` when absent)
+# flytbase-demo
