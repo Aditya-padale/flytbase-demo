@@ -48,3 +48,22 @@ def test_index_query_by_zone_and_severity(tmp_path: Path):
     assert len(crit_garage) > 0
     assert all(f["zone"] == "garage" and f["severity_max"] == "critical" for f in crit_garage)
     idx.close()
+
+
+def test_concurrent_reads_are_thread_safe(tmp_path: Path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    idx = FrameIndex(str(tmp_path / "concurrent.db"))
+    pipe = SecurityPipeline(idx)
+    pipe.process_scenario_sync("normal_day")
+
+    def read_all(_i: int):
+        idx.query_frames(scenario_id="normal_day", limit=250)
+        idx.get_alerts("normal_day")
+        idx.get_logs("normal_day")
+        idx.get_tracks("normal_day")
+        idx.get_latest_run("normal_day")
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(read_all, range(32)))
+    idx.close()

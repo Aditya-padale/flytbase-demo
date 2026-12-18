@@ -6,6 +6,7 @@ import json
 import math
 import re
 import sqlite3
+import threading
 from pathlib import Path
 from typing import Any, Optional
 
@@ -39,17 +40,20 @@ class FrameIndex:
     def __init__(self, db_path: Optional[str] = None):
         self.db_path = db_path or settings.db_path
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.RLock()
         self.conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA journal_mode=WAL;")
         self._init_schema()
 
     def close(self) -> None:
-        self.conn.close()
+        with self._lock:
+            self.conn.close()
 
     def _init_schema(self) -> None:
-        cur = self.conn.cursor()
-        cur.executescript(
+        with self._lock:
+            cur = self.conn.cursor()
+            cur.executescript(
             """
             CREATE TABLE IF NOT EXISTS runs (
                 scenario_id TEXT PRIMARY KEY,
@@ -126,19 +130,20 @@ class FrameIndex:
                 PRIMARY KEY (scenario_id, entity_id)
             );
             """
-        )
-        self.conn.commit()
+            )
+            self.conn.commit()
 
     def clear_scenario(self, scenario_id: str) -> None:
         """Delete previous indexed data for a scenario before re-running."""
-        cur = self.conn.cursor()
-        cur.execute("DELETE FROM frames_fts WHERE scenario_id = ?", (scenario_id,))
-        cur.execute("DELETE FROM frames WHERE scenario_id = ?", (scenario_id,))
-        cur.execute("DELETE FROM alerts WHERE scenario_id = ?", (scenario_id,))
-        cur.execute("DELETE FROM logs WHERE scenario_id = ?", (scenario_id,))
-        cur.execute("DELETE FROM entity_tracks WHERE scenario_id = ?", (scenario_id,))
-        cur.execute("DELETE FROM runs WHERE scenario_id = ?", (scenario_id,))
-        self.conn.commit()
+        with self._lock:
+            cur = self.conn.cursor()
+            cur.execute("DELETE FROM frames_fts WHERE scenario_id = ?", (scenario_id,))
+            cur.execute("DELETE FROM frames WHERE scenario_id = ?", (scenario_id,))
+            cur.execute("DELETE FROM alerts WHERE scenario_id = ?", (scenario_id,))
+            cur.execute("DELETE FROM logs WHERE scenario_id = ?", (scenario_id,))
+            cur.execute("DELETE FROM entity_tracks WHERE scenario_id = ?", (scenario_id,))
+            cur.execute("DELETE FROM runs WHERE scenario_id = ?", (scenario_id,))
+            self.conn.commit()
 
     def upsert_run(
         self,
@@ -151,22 +156,23 @@ class FrameIndex:
         alert_count: int,
         mode: str,
     ) -> None:
-        self.conn.execute(
-            """
-            INSERT INTO runs (scenario_id, title, started_at, summary, rolling_summary, frame_count, alert_count, mode)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(scenario_id) DO UPDATE SET
-                title=excluded.title,
-                started_at=excluded.started_at,
-                summary=excluded.summary,
-                rolling_summary=excluded.rolling_summary,
-                frame_count=excluded.frame_count,
-                alert_count=excluded.alert_count,
-                mode=excluded.mode
-            """,
-            (scenario_id, title, started_at, summary, rolling_summary, frame_count, alert_count, mode),
-        )
-        self.conn.commit()
+        with self._lock:
+            self.conn.execute(
+                """
+                INSERT INTO runs (scenario_id, title, started_at, summary, rolling_summary, frame_count, alert_count, mode)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(scenario_id) DO UPDATE SET
+                    title=excluded.title,
+                    started_at=excluded.started_at,
+                    summary=excluded.summary,
+                    rolling_summary=excluded.rolling_summary,
+                    frame_count=excluded.frame_count,
+                    alert_count=excluded.alert_count,
+                    mode=excluded.mode
+                """,
+                (scenario_id, title, started_at, summary, rolling_summary, frame_count, alert_count, mode),
+            )
+            self.conn.commit()
 
     def index_processed_frame(
         self,
@@ -189,103 +195,104 @@ class FrameIndex:
             if SEVERITY_RANK.get(al.severity, 1) > SEVERITY_RANK.get(sev_max, 1):
                 sev_max = al.severity
 
-        cur = self.conn.cursor()
-        cur.execute(
-            """
-            INSERT OR REPLACE INTO frames (
-                scenario_id, frame_id, ts, zone, telemetry_json, description,
-                objects_json, people_json, events_json, perception_json,
-                object_labels, severity_max, reasoning, embedding_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                processed.scenario_id,
-                processed.frame_id,
-                processed.timestamp,
-                zone,
-                processed.telemetry.model_dump_json(),
-                processed.description,
-                json.dumps([o.model_dump() for o in processed.perception.objects]),
-                json.dumps([p.model_dump() for p in processed.perception.people]),
-                json.dumps(processed.perception.events),
-                processed.perception.model_dump_json(),
-                object_labels,
-                sev_max,
-                processed.agent_reasoning,
-                json.dumps(embedding) if embedding else None,
-            ),
-        )
-        cur.execute(
-            "DELETE FROM frames_fts WHERE scenario_id = ? AND frame_id = ?",
-            (processed.scenario_id, processed.frame_id),
-        )
-        cur.execute(
-            """
-            INSERT INTO frames_fts (scenario_id, frame_id, zone, description, object_labels, events_text)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            (
-                processed.scenario_id,
-                processed.frame_id,
-                zone,
-                processed.description,
-                object_labels,
-                events_text,
-            ),
-        )
-
-        for al in processed.new_alerts:
+        with self._lock:
+            cur = self.conn.cursor()
             cur.execute(
                 """
-                INSERT OR REPLACE INTO alerts (
-                    scenario_id, alert_id, ts, severity, rule_id, title,
-                    message, zone, evidence_json, recommended_action, reasoning
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT OR REPLACE INTO frames (
+                    scenario_id, frame_id, ts, zone, telemetry_json, description,
+                    objects_json, people_json, events_json, perception_json,
+                    object_labels, severity_max, reasoning, embedding_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     processed.scenario_id,
-                    al.alert_id,
-                    al.timestamp,
-                    al.severity,
-                    al.rule_id,
-                    al.title,
-                    al.message,
-                    al.zone,
-                    json.dumps(al.evidence_frame_ids),
-                    al.recommended_action,
-                    al.reasoning,
+                    processed.frame_id,
+                    processed.timestamp,
+                    zone,
+                    processed.telemetry.model_dump_json(),
+                    processed.description,
+                    json.dumps([o.model_dump() for o in processed.perception.objects]),
+                    json.dumps([p.model_dump() for p in processed.perception.people]),
+                    json.dumps(processed.perception.events),
+                    processed.perception.model_dump_json(),
+                    object_labels,
+                    sev_max,
+                    processed.agent_reasoning,
+                    json.dumps(embedding) if embedding else None,
                 ),
             )
-
-        for lg in processed.new_logs:
+            cur.execute(
+                "DELETE FROM frames_fts WHERE scenario_id = ? AND frame_id = ?",
+                (processed.scenario_id, processed.frame_id),
+            )
             cur.execute(
                 """
-                INSERT OR REPLACE INTO logs (
-                    scenario_id, log_id, frame_id, ts, zone, message, category, severity
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO frames_fts (scenario_id, frame_id, zone, description, object_labels, events_text)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
                     processed.scenario_id,
-                    lg.log_id,
-                    lg.frame_id,
-                    lg.timestamp,
-                    lg.zone,
-                    lg.message,
-                    lg.category,
-                    lg.severity,
+                    processed.frame_id,
+                    zone,
+                    processed.description,
+                    object_labels,
+                    events_text,
                 ),
             )
 
-        for track in processed.entity_tracks:
-            cur.execute(
-                """
-                INSERT OR REPLACE INTO entity_tracks (scenario_id, entity_id, data_json)
-                VALUES (?, ?, ?)
-                """,
-                (processed.scenario_id, track.entity_id, track.model_dump_json()),
-            )
+            for al in processed.new_alerts:
+                cur.execute(
+                    """
+                    INSERT OR REPLACE INTO alerts (
+                        scenario_id, alert_id, ts, severity, rule_id, title,
+                        message, zone, evidence_json, recommended_action, reasoning
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        processed.scenario_id,
+                        al.alert_id,
+                        al.timestamp,
+                        al.severity,
+                        al.rule_id,
+                        al.title,
+                        al.message,
+                        al.zone,
+                        json.dumps(al.evidence_frame_ids),
+                        al.recommended_action,
+                        al.reasoning,
+                    ),
+                )
 
-        self.conn.commit()
+            for lg in processed.new_logs:
+                cur.execute(
+                    """
+                    INSERT OR REPLACE INTO logs (
+                        scenario_id, log_id, frame_id, ts, zone, message, category, severity
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        processed.scenario_id,
+                        lg.log_id,
+                        lg.frame_id,
+                        lg.timestamp,
+                        lg.zone,
+                        lg.message,
+                        lg.category,
+                        lg.severity,
+                    ),
+                )
+
+            for track in processed.entity_tracks:
+                cur.execute(
+                    """
+                    INSERT OR REPLACE INTO entity_tracks (scenario_id, entity_id, data_json)
+                    VALUES (?, ?, ?)
+                    """,
+                    (processed.scenario_id, track.entity_id, track.model_dump_json()),
+                )
+
+            self.conn.commit()
 
     def query_frames(
         self,
@@ -334,33 +341,34 @@ class FrameIndex:
         text_terms = " ".join(p for p in [object_query, q] if p and p.strip()).strip()
         fts_expr = _sanitize_fts_tokens(text_terms, join_op="AND") if text_terms else ""
 
-        if fts_expr:
-            sql = """
-                SELECT f.*, bm25(frames_fts) AS fts_rank
-                FROM frames f
-                JOIN frames_fts ON frames_fts.scenario_id = f.scenario_id AND frames_fts.frame_id = f.frame_id
-                WHERE frames_fts MATCH ?
-            """
-            full_params: list[Any] = [fts_expr]
-            if where_clauses:
-                sql += " AND " + " AND ".join(where_clauses)
-                full_params.extend(params)
-            sql += " ORDER BY f.ts ASC LIMIT ?"
-            full_params.append(limit)
-            rows = self.conn.execute(sql, full_params).fetchall()
-
-            # Broaden with OR if AND returned 0 and multiple terms exist
-            if not rows and " AND " in fts_expr:
-                fts_or = _sanitize_fts_tokens(text_terms, join_op="OR")
-                full_params[0] = fts_or
+        with self._lock:
+            if fts_expr:
+                sql = """
+                    SELECT f.*, bm25(frames_fts) AS fts_rank
+                    FROM frames f
+                    JOIN frames_fts ON frames_fts.scenario_id = f.scenario_id AND frames_fts.frame_id = f.frame_id
+                    WHERE frames_fts MATCH ?
+                """
+                full_params: list[Any] = [fts_expr]
+                if where_clauses:
+                    sql += " AND " + " AND ".join(where_clauses)
+                    full_params.extend(params)
+                sql += " ORDER BY f.ts ASC LIMIT ?"
+                full_params.append(limit)
                 rows = self.conn.execute(sql, full_params).fetchall()
-        else:
-            sql = "SELECT f.*, 0.0 AS fts_rank FROM frames f"
-            if where_clauses:
-                sql += " WHERE " + " AND ".join(where_clauses)
-            sql += " ORDER BY f.ts ASC LIMIT ?"
-            full_params = [*params, limit]
-            rows = self.conn.execute(sql, full_params).fetchall()
+
+                # Broaden with OR if AND returned 0 and multiple terms exist
+                if not rows and " AND " in fts_expr:
+                    fts_or = _sanitize_fts_tokens(text_terms, join_op="OR")
+                    full_params[0] = fts_or
+                    rows = self.conn.execute(sql, full_params).fetchall()
+            else:
+                sql = "SELECT f.*, 0.0 AS fts_rank FROM frames f"
+                if where_clauses:
+                    sql += " WHERE " + " AND ".join(where_clauses)
+                sql += " ORDER BY f.ts ASC LIMIT ?"
+                full_params = [*params, limit]
+                rows = self.conn.execute(sql, full_params).fetchall()
 
         results = [self._row_to_frame_dict(r) for r in rows]
 
@@ -390,7 +398,8 @@ class FrameIndex:
             sql += " AND severity = ?"
             params.append(severity.lower())
         sql += " ORDER BY id ASC"
-        rows = self.conn.execute(sql, params).fetchall()
+        with self._lock:
+            rows = self.conn.execute(sql, params).fetchall()
         return [
             Alert(
                 alert_id=r["alert_id"],
@@ -415,7 +424,8 @@ class FrameIndex:
             params.append(scenario_id)
         sql += " ORDER BY id ASC LIMIT ?"
         params.append(limit)
-        rows = self.conn.execute(sql, params).fetchall()
+        with self._lock:
+            rows = self.conn.execute(sql, params).fetchall()
         return [
             EventLogEntry(
                 log_id=r["log_id"],
@@ -435,17 +445,19 @@ class FrameIndex:
         if scenario_id:
             sql += " WHERE scenario_id = ?"
             params.append(scenario_id)
-        rows = self.conn.execute(sql, params).fetchall()
+        with self._lock:
+            rows = self.conn.execute(sql, params).fetchall()
         return [EntityTrack.model_validate_json(r["data_json"]) for r in rows]
 
     def get_latest_run(self, scenario_id: Optional[str] = None) -> Optional[dict[str, Any]]:
-        if scenario_id:
-            row = self.conn.execute(
-                "SELECT * FROM runs WHERE scenario_id = ?", (scenario_id,)
-            ).fetchone()
-        else:
-            row = self.conn.execute("SELECT * FROM runs ORDER BY started_at DESC LIMIT 1").fetchone()
-        return dict(row) if row else None
+        with self._lock:
+            if scenario_id:
+                row = self.conn.execute(
+                    "SELECT * FROM runs WHERE scenario_id = ?", (scenario_id,)
+                ).fetchone()
+            else:
+                row = self.conn.execute("SELECT * FROM runs ORDER BY started_at DESC LIMIT 1").fetchone()
+            return dict(row) if row else None
 
     def _row_to_frame_dict(self, row: sqlite3.Row) -> dict[str, Any]:
         return {
